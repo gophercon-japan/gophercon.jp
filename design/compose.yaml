@@ -104,7 +104,7 @@ services:
       POSTGRES_PASSWORD: penpot
 
   penpot-valkey:
-    image: "valkey/valkey:9.2.0-alpine"
+    image: "valkey/valkey:9.2.1-alpine"
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "valkey-cli ping | grep PONG"]
