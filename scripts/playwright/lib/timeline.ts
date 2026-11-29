@@ -44,7 +44,7 @@ const driveClock = (page: Page, mode: number | "reset" | null): Promise<void> =>
       }
     }
 
-    void document.body?.offsetHeight;
+    document.body?.offsetHeight;
   }, mode);
 
 // Register animations created since the last frame without advancing time.
