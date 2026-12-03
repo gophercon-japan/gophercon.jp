@@ -1,10 +1,20 @@
 import { definePreview } from "@storybook-astro/framework";
 
-import "../src/components/2027/_styles/token.css";
-import "../src/components/2027/_styles/font.css";
-import "../src/components/2027/_styles/elements.css";
+import Styles2027 from "./2027Styles.astro";
+import IndexStyles from "./indexStyles.astro";
 
 const preview = definePreview({
+  decorators: [
+    (_Story, context) => {
+      switch ((context.title ?? "").split("/")[0]) {
+        case "2027":
+          return { component: Styles2027 };
+        case "Index":
+        default:
+          return { component: IndexStyles };
+      }
+    },
+  ],
   parameters: {
     controls: {
       matchers: {
