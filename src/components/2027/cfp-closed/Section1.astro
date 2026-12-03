@@ -19,7 +19,10 @@ const { body, title } = getIntlayer("2027-cfp-closed-section1", locale);
         <Breakable value={title} space={locale !== "ja"} />
       </h2>
       <p class="cfp-closed-section1__body">
-        <Breakable value={body} space={locale !== "ja"} />
+        {[
+          <Breakable value={body} space={locale !== "ja"} />,
+          locale === "en" && ".",
+        ]}
       </p>
     </div>
   </ContentBox>

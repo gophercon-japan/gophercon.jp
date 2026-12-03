@@ -22,7 +22,7 @@ const content = {
             "If you still",
             "can't find it,",
             "contact us at",
-            { link: "program@gophercon.jp.", href: "mailto:program@gophercon.jp" },
+            { link: "program@gophercon.jp", href: "mailto:program@gophercon.jp" },
           ],
         ],
       ],
