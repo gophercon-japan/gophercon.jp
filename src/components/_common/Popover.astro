@@ -91,8 +91,7 @@ const { id, label } = Astro.props;
     });
 
     document.addEventListener("click", (event) => {
-      if (event.target instanceof Node && !popover.contains(event.target))
-        setOpen(false);
+      if (event.target instanceof Node && !popover.contains(event.target)) setOpen(false);
     });
 
     document.addEventListener("keydown", (event) => {

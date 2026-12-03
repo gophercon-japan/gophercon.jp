@@ -11,14 +11,10 @@
     type LocalesValues,
   } from "intlayer";
 
-  const currentLocale = getLocaleFromPath(
-    window.location.pathname,
-  ) as LocalesValues;
+  const currentLocale = getLocaleFromPath(window.location.pathname) as LocalesValues;
 
   const browserLocale = getBrowserLocale();
-  const targetLocale = isDeclaredLocale(browserLocale)
-    ? browserLocale
-    : defaultLocale;
+  const targetLocale = isDeclaredLocale(browserLocale) ? browserLocale : defaultLocale;
 
   if (targetLocale !== currentLocale) {
     setLocaleInStorageClient(targetLocale, localeStorageOptions);
