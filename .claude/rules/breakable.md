@@ -29,6 +29,12 @@ Examples:
 - `Check out our [About page →]` → `["Check out our", { link: "About page →", href: "/2027/about" }]`
 - `これは|サンプル文章です。\nこれは|サンプル文章です。` → `[["これは", "サンプル文章です。"], { break: true }, ["これは", "サンプル文章です。"]]`
 
+## Links at the end of copy
+
+- For link-ending guidance, follow the home page pattern: include the arrow in the link text and omit the final period, e.g. `["contact us at", { link: "program@gophercon.jp →", href: "mailto:program@gophercon.jp" }]`. The `mailto:` href contains only the address.
+- With `space={true}`, `[{ link: "program@gophercon.jp", href: "mailto:program@gophercon.jp" }, "."]` inserts a space before the period; nesting the array does not remove it.
+- Express wrapping groups in the content dictionary. Do not add locale-specific punctuation or CSS overrides to the section just to handle a link at the end of copy. Check the rendered copy locally before deciding whether a workaround is needed.
+
 ## Procedure
 
 1. Split by `\n` → top-level `{ break: true }` between segments.
