@@ -10,8 +10,7 @@
     "astro": true
   },
   "options": {
-    "typeAware": true,
-    "typeCheck": true
+    "typeAware": true
   },
   "rules": {
     // Side-effect imports (e.g. `import "bun"`) are intentional.
