@@ -1,7 +1,9 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "noUnusedLocals": true
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
   "include": [".astro/types.d.ts", ".intlayer/types/intlayer.d.ts", ".storybook/*.ts", "**/*"],
   "exclude": ["dist", "storybook-static"],

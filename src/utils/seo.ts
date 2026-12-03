@@ -15,7 +15,7 @@ interface SeoOptions {
   siteName: string;
   title: string;
   ogImage: string;
-  redirectTo?: string;
+  redirectTo?: string | undefined;
 }
 
 export const getSeo = ({
