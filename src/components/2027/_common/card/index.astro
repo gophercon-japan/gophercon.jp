@@ -8,8 +8,8 @@ interface Props {
   locale: LocalesValues;
   label: string;
   content: BreakableValue;
-  body?: BreakableValue;
-  dark?: boolean;
+  body?: BreakableValue | undefined;
+  dark?: boolean | undefined;
 }
 const { locale, label, content, body, dark = false } = Astro.props;
 ---

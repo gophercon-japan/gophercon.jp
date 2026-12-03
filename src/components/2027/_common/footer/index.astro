@@ -12,10 +12,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 
-const { backToTop, copyright, credit, logoAlt } = getIntlayer(
-  "2027-footer",
-  locale,
-);
+const { backToTop, copyright, credit, logoAlt } = getIntlayer("2027-footer", locale);
 
 const FOOTER_BREAK_PX = 820;
 const FOOTER_COMPACT_MIN_PX = 440;

@@ -1,5 +1,16 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
   "include": [".astro/types.d.ts", ".intlayer/types/intlayer.d.ts", ".storybook/*.ts", "**/*"],
-  "exclude": ["dist", "storybook-static"]
+  "exclude": ["dist", "storybook-static"],
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ]
 }

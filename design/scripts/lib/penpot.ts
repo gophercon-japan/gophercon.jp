@@ -15,7 +15,7 @@ interface DesignFile {
 
 interface DesignTarget {
   project: Project;
-  file?: DesignFile;
+  file?: DesignFile | undefined;
 }
 
 interface FontVariant {

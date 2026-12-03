@@ -1,18 +1,13 @@
 ---
 interface Props {
   href: string;
-  current?: boolean;
+  current?: boolean | undefined;
   /** Stretch the link to fill the full width of its container. */
-  fullWidth?: boolean;
+  fullWidth?: boolean | undefined;
   /** Open the link in a new tab. */
-  external?: boolean;
+  external?: boolean | undefined;
 }
-const {
-  href,
-  current = false,
-  fullWidth = false,
-  external = false,
-} = Astro.props;
+const { href, current = false, fullWidth = false, external = false } = Astro.props;
 ---
 
 <a

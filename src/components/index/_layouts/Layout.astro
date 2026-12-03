@@ -1,8 +1,8 @@
 ---
 import { getHTMLTextDir, type LocalesValues } from "intlayer";
 
-import LocaleRedirector from "../../_common/LocaleRedirector.astro";
 import { getOgLocale, getSeo } from "../../../utils/seo";
+import LocaleRedirector from "../../_common/LocaleRedirector.astro";
 
 import "../_styles/token.css";
 import "../_styles/font.css";
@@ -31,16 +31,15 @@ const {
 
 const SITE_NAME = "GopherCon Japan";
 
-const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
-  getSeo({
-    locale,
-    pathname: Astro.url.pathname,
-    site: Astro.site,
-    siteName: SITE_NAME,
-    title,
-    ogImage,
-    redirectTo,
-  });
+const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } = getSeo({
+  locale,
+  pathname: Astro.url.pathname,
+  site: Astro.site,
+  siteName: SITE_NAME,
+  title,
+  ogImage,
+  redirectTo,
+});
 ---
 
 <!doctype html>
@@ -51,23 +50,9 @@ const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
     <meta name="format-detection" content="telephone=no" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#FF7A65" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/favicon/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/favicon/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/favicon/favicon-16x16.png"
-    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
     <link rel="icon" href="/favicon/favicon.ico" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
@@ -87,10 +72,7 @@ const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
     {alternates
       .filter((alt) => getOgLocale(alt.locale) !== ogLocale)
       .map((alt) => (
-        <meta
-          property="og:locale:alternate"
-          content={getOgLocale(alt.locale)}
-        />
+        <meta property="og:locale:alternate" content={getOgLocale(alt.locale)} />
       ))}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@GopherConJP" />
@@ -103,9 +85,7 @@ const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
       <link rel="alternate" hreflang={alt.locale} href={alt.href} />
     ))}
     <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
-    {redirectTo && (
-      <meta http-equiv="refresh" content={`0;url=${redirectTo}`} />
-    )}
+    {redirectTo && <meta http-equiv="refresh" content={`0;url=${redirectTo}`} />}
     <slot name="head" />
     <LocaleRedirector />
   </head>

@@ -1,22 +1,18 @@
 ---
 import { getIntlayer, type LocalesValues } from "intlayer";
 
-import CardList from "../_common/card/List.astro";
 import ContentBox from "../../_common/content-box/index.astro";
+import CardList from "../_common/card/List.astro";
 
 interface Props {
   locale: LocalesValues;
 }
 const { locale } = Astro.props;
 
-const {
-  dateLabel,
-  dateContent,
-  dateBody,
-  venueLabel,
-  venueContent,
-  venueBody,
-} = getIntlayer("2027-home-section1", locale);
+const { dateLabel, dateContent, dateBody, venueLabel, venueContent, venueBody } = getIntlayer(
+  "2027-home-section1",
+  locale,
+);
 ---
 
 <section class="home-section1">
