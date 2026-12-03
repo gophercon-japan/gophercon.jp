@@ -32,13 +32,13 @@
   },
   "dependencies": {
     "@iconify-json/mdi": "1.2.3",
-    "@intlayer/core": "9.9.2",
+    "@intlayer/core": "9.9.3",
     "astro": "7.4.13",
     "astro-compress": "2.4.4",
     "astro-icon": "1.2.0",
-    "astro-intlayer": "9.9.2",
+    "astro-intlayer": "9.9.3",
     "html-escaper": "3.0.3",
-    "intlayer": "9.9.2",
+    "intlayer": "9.9.3",
     "lightningcss-plugin-css-variables": "0.1.0"
   },
   "devDependencies": {
