@@ -16,8 +16,18 @@ const content = {
         ["Thank you", ["for your", "submissions."]],
         { break: true },
         [
-          ["Selection results", ["are scheduled", "to be published"]],
-          ["at the end", "of November."],
+          [["The selection results", "have been sent"], "to all applicants."],
+          [
+            ["If you haven't", "received an email,"],
+            ["please check", "your spam folder."],
+          ],
+          [
+            ["If you still", "can't find it,"],
+            [
+              "contact us at",
+              { link: "program@gophercon.jp →", href: "mailto:program@gophercon.jp" },
+            ],
+          ],
         ],
       ],
       ja: [
@@ -26,7 +36,18 @@ const content = {
           ["誠に", "ありがとう", "ございました。"],
         ],
         { break: true },
-        ["採択結果は", "11月末に", "公開予定です。"],
+        [
+          ["ご応募いただいた", "皆さまに、"],
+          ["選考結果を", "メールで", "お送りしました。"],
+        ],
+        [
+          ["メールが", "届いていない場合は、"],
+          ["迷惑メールフォルダを", "ご確認のうえ、"],
+          [
+            [{ link: "program@gophercon.jp", href: "mailto:program@gophercon.jp" }, "まで"],
+            "お問い合わせください。",
+          ],
+        ],
       ],
     }),
   },
