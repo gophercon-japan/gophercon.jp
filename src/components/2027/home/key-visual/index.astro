@@ -80,16 +80,10 @@ const layers: {
     --_kv-onago-x: 60px; /* onago content left edge at W = break */
     --_kv-cloud-swing-period: 6s; /* cloud wiggle period */
     --_kv-cloud-swing-amp: 24px; /* cloud wiggle width (total travel) */
-    --kv-shrink: calc(
-      (var(--_kv-max) - var(--_kv-break)) / 2
-    ); /* per-edge frame shrink */
+    --kv-shrink: calc((var(--_kv-max) - var(--_kv-break)) / 2); /* per-edge frame shrink */
 
     /* Phase-2 progress (0..1); stays 1 below break */
-    --t: clamp(
-      0,
-      (var(--_kv-max) - 100cqw) / (var(--_kv-max) - var(--_kv-break)),
-      1
-    );
+    --t: clamp(0, (var(--_kv-max) - 100cqw) / (var(--_kv-max) - var(--_kv-break)), 1);
 
     container-type: inline-size;
     position: relative;
@@ -122,8 +116,7 @@ const layers: {
     top: 50%;
     width: var(--_kv-max);
     height: 900px;
-    transform: translate(-50%, -50%)
-      scale(min(1, calc(100cqw / var(--_kv-break))));
+    transform: translate(-50%, -50%) scale(min(1, calc(100cqw / var(--_kv-break))));
   }
 
   /* Shared stage-img base.
@@ -146,15 +139,11 @@ const layers: {
   @keyframes kv-cloud-swing {
     0%,
     100% {
-      transform: translateX(
-        calc(var(--kv-cloud-x) - var(--_kv-cloud-swing-amp) / 2)
-      );
+      transform: translateX(calc(var(--kv-cloud-x) - var(--_kv-cloud-swing-amp) / 2));
     }
 
     50% {
-      transform: translateX(
-        calc(var(--kv-cloud-x) + var(--_kv-cloud-swing-amp) / 2)
-      );
+      transform: translateX(calc(var(--kv-cloud-x) + var(--_kv-cloud-swing-amp) / 2));
     }
   }
 
@@ -172,31 +161,23 @@ const layers: {
     /* recession progress (0 at turn, 1 at hide) */
     --t-cloud-l: clamp(
       0,
-      (var(--_kv-cloud-l-turn) - 100cqw) /
-        (var(--_kv-cloud-l-turn) - var(--_kv-cloud-l-hide)),
+      (var(--_kv-cloud-l-turn) - 100cqw) / (var(--_kv-cloud-l-turn) - var(--_kv-cloud-l-hide)),
       1
     );
 
     /* smoothstep easing */
-    --t-cloud-l-eased: calc(
-      var(--t-cloud-l) * var(--t-cloud-l) * (3 - 2 * var(--t-cloud-l))
-    );
+    --t-cloud-l-eased: calc(var(--t-cloud-l) * var(--t-cloud-l) * (3 - 2 * var(--t-cloud-l)));
 
     /* pin at turn */
     --kv-cloud-l-base: calc((var(--_kv-max) - var(--_kv-cloud-l-turn)) / 2);
 
     /* total recession */
-    --kv-cloud-l-recede: calc(
-      228px - (var(--_kv-cloud-l-turn) - var(--_kv-cloud-l-hide)) / 2
-    );
+    --kv-cloud-l-recede: calc(228px - (var(--_kv-cloud-l-turn) - var(--_kv-cloud-l-hide)) / 2);
 
     /* base translateX (pinned or receding) */
     --kv-cloud-x: min(
       calc(var(--t) * var(--kv-shrink)),
-      calc(
-        var(--kv-cloud-l-base) - var(--t-cloud-l-eased) *
-          var(--kv-cloud-l-recede)
-      )
+      calc(var(--kv-cloud-l-base) - var(--t-cloud-l-eased) * var(--kv-cloud-l-recede))
     );
 
     transform: translateX(var(--kv-cloud-x));
@@ -207,24 +188,19 @@ const layers: {
     --kv-cloud-x: calc(var(--t) * -1 * var(--kv-shrink));
 
     transform: translateX(var(--kv-cloud-x));
-    animation-delay: calc(
-      var(--_kv-cloud-swing-period) / -2
-    ); /* anti-phase to cloud_l */
+    animation-delay: calc(var(--_kv-cloud-swing-period) / -2); /* anti-phase to cloud_l */
   }
 
   /* hikyaku: starts 80px left; moves up-right, exits by W = break */
   .kv__hikyaku {
     z-index: 2;
-    transform: translateX(calc(-80px + var(--t) * 200px))
-      translateY(calc(var(--t) * -80px));
+    transform: translateX(calc(-80px + var(--t) * 200px)) translateY(calc(var(--t) * -80px));
   }
 
   /* onago: moves right; content left edge reaches --_kv-onago-x at W = break */
   .kv__onago {
     z-index: 3;
-    transform: translateX(
-      calc(var(--t) * (var(--_kv-onago-x) + var(--kv-shrink) - 130px))
-    );
+    transform: translateX(calc(var(--t) * (var(--_kv-onago-x) + var(--kv-shrink) - 130px)));
   }
 
   /* warabe: 50px left */

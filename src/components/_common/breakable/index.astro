@@ -21,13 +21,9 @@ const containsBreak = (node: Breakable): boolean => {
 
 const render = (node: Breakable): string => {
   if (Array.isArray(node)) {
-    const inner = node
-      .map((chunk, index) => (index > 0 ? separator : "") + render(chunk))
-      .join("");
+    const inner = node.map((chunk, index) => (index > 0 ? separator : "") + render(chunk)).join("");
 
-    return containsBreak(node)
-      ? inner
-      : `<span class="breakable__chunk">${inner}</span>`;
+    return containsBreak(node) ? inner : `<span class="breakable__chunk">${inner}</span>`;
   }
 
   if (isBreak(node)) {

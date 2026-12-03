@@ -50,9 +50,7 @@ const { titleJa, titleEn } = Astro.props;
 
   const update = (banner: HTMLElement): void => {
     const content = banner.querySelector(".page-banner__static");
-    const group = banner.querySelector(
-      ".page-banner__viewport .page-banner__group",
-    );
+    const group = banner.querySelector(".page-banner__viewport .page-banner__group");
     if (!content || !group) return;
 
     const titles = content.querySelectorAll("p, h1");
@@ -63,10 +61,7 @@ const { titleJa, titleEn } = Astro.props;
 
     if (overflow) {
       const distance = group.getBoundingClientRect().width + GAP;
-      banner.style.setProperty(
-        "--page-banner-duration",
-        `${distance / SPEED}s`,
-      );
+      banner.style.setProperty("--page-banner-duration", `${distance / SPEED}s`);
     } else {
       banner.style.removeProperty("--page-banner-duration");
     }
@@ -91,10 +86,7 @@ const { titleJa, titleEn } = Astro.props;
 
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
-      for (const banner of document.querySelectorAll<HTMLElement>(
-        ".page-banner",
-      ))
-        update(banner);
+      for (const banner of document.querySelectorAll<HTMLElement>(".page-banner")) update(banner);
     });
   }
 </script>
@@ -132,8 +124,7 @@ const { titleJa, titleEn } = Astro.props;
     display: flex;
     gap: var(--_spacing-96);
     width: max-content;
-    animation: page-banner-scroll var(--page-banner-duration, 20s) linear
-      infinite;
+    animation: page-banner-scroll var(--page-banner-duration, 20s) linear infinite;
   }
 
   .page-banner__group {

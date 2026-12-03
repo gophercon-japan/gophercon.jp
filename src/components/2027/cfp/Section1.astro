@@ -10,10 +10,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 
-const { bannerAlt, body, buttonLabel } = getIntlayer(
-  "2027-cfp-section1",
-  locale,
-);
+const { bannerAlt, body, buttonLabel } = getIntlayer("2027-cfp-section1", locale);
 
 const SUBMIT_URL = "https://sessionize.com/gopherconjp-2027/";
 const BANNER_WIDE =

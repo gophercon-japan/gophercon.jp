@@ -1,11 +1,11 @@
 ---
 import { getHTMLTextDir, type LocalesValues } from "intlayer";
 
+import { getOgLocale, getSeo } from "../../../utils/seo";
+import LocaleRedirector from "../../_common/LocaleRedirector.astro";
 import Footer from "../_common/footer/index.astro";
 import Header from "../_common/header/index.astro";
 import OverlayHeader from "../_common/header/Overlay.astro";
-import LocaleRedirector from "../../_common/LocaleRedirector.astro";
-import { getOgLocale, getSeo } from "../../../utils/seo";
 
 import "../_styles/token.css";
 import "../_styles/font.css";
@@ -32,15 +32,14 @@ const {
 
 const SITE_NAME = "GopherCon Japan 2027";
 
-const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
-  getSeo({
-    locale,
-    pathname: Astro.url.pathname,
-    site: Astro.site,
-    siteName: SITE_NAME,
-    title,
-    ogImage,
-  });
+const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } = getSeo({
+  locale,
+  pathname: Astro.url.pathname,
+  site: Astro.site,
+  siteName: SITE_NAME,
+  title,
+  ogImage,
+});
 ---
 
 <!doctype html>
@@ -51,23 +50,9 @@ const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
     <meta name="format-detection" content="telephone=no" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#FF7A65" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/favicon/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/favicon/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/favicon/favicon-16x16.png"
-    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
     <link rel="icon" href="/favicon/favicon.ico" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
@@ -86,10 +71,7 @@ const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
     {alternates
       .filter((alt) => getOgLocale(alt.locale) !== ogLocale)
       .map((alt) => (
-        <meta
-          property="og:locale:alternate"
-          content={getOgLocale(alt.locale)}
-        />
+        <meta property="og:locale:alternate" content={getOgLocale(alt.locale)} />
       ))}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@GopherConJP" />
@@ -105,11 +87,7 @@ const { fullTitle, ogImageUrl, ogLocale, canonical, alternates, xDefaultHref } =
     <LocaleRedirector />
   </head>
   <body id="top">
-    {overlayHeader ? (
-      <OverlayHeader locale={locale} />
-    ) : (
-      <Header locale={locale} />
-    )}
+    {overlayHeader ? <OverlayHeader locale={locale} /> : <Header locale={locale} />}
     <main>
       <slot />
     </main>

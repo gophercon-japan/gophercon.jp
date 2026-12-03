@@ -15,9 +15,7 @@ const { locale } = Astro.props;
 const { navLabel, menuLabel } = getIntlayer("2027-header", locale);
 
 const currentPath =
-  Astro.url.pathname.length > 1
-    ? Astro.url.pathname.replace(/\/$/, "")
-    : Astro.url.pathname;
+  Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/$/, "") : Astro.url.pathname;
 
 const links = [
   { label: "About", href: getLocalizedUrl("/2027/about", locale) },
