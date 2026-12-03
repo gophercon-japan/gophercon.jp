@@ -25,7 +25,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Setup Bun environment
-        uses: logica-oss/actions-toolkit/setup-bun@bc18039a34dd1c5055c85cdac134ed4e546625fc # v1.2.7
+        uses: logica-oss/actions-toolkit/setup-bun@b6d9a17bd919b8c701d3b7c50f71d26cd18a0bd5 # v1.2.8
       - name: Build
         id: build
         run: bun run build
@@ -109,7 +109,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Setup Bun environment
-        uses: logica-oss/actions-toolkit/setup-bun@bc18039a34dd1c5055c85cdac134ed4e546625fc # v1.2.7
+        uses: logica-oss/actions-toolkit/setup-bun@b6d9a17bd919b8c701d3b7c50f71d26cd18a0bd5 # v1.2.8
       - name: Delete Preview
         run: bun run wrangler preview delete --env dev --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
         env:
