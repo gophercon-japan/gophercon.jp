@@ -29,7 +29,7 @@ reviews:
     - path: "design/scripts/**"
       instructions: |
         Local-only single-user tooling for self-hosted Penpot on `localhost`; never deployed.
-        Accept by design (do not report): fixed documented credentials (`creative@gophercon.jp` / `password`), password in terminal output, hardcoded config, plain HTTP to localhost, minimal transport hardening.
+        Accept by design (do not report): fixed documented credentials (`creative@gophercon.jp` / `password`), password in terminal output, hardcoded config, plain HTTP to localhost, minimal transport hardening, strict `JSON.parse` for MCP config (JSONC support is out of scope).
     - path: "src/components/common/i18n/**"
       instructions: |
         Intentional locale behavior; accept by design (do not report): `LocaleRedirector` redirects on every page by browser locale; unsupported locales fall back to `defaultLocale` (keep guard, never hardcode `ENGLISH`); `LocaleSwitcher` persists clicked locale to avoid redirect bounce.
