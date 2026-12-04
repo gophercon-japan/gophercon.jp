@@ -16,7 +16,7 @@ export const paths = {
   snapshotDir: resolve(LIB, "../../snapshot"),
   libDir: resolve(LIB, "../../lib"),
   fonts: resolve(LIB, "../../../public/font"),
-  vscodeMcp: resolve(LIB, "../../../.vscode/mcp.json"),
+  workspaceMcp: resolve(LIB, "../../../.mcp.json"),
 };
 
 export const snapshotPath = (file: string): string => `${paths.snapshotDir}/${file}.penpot`;

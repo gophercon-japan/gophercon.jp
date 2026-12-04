@@ -8,18 +8,18 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 const loadMcpConfig = (): Record<string, unknown> => {
-  if (!existsSync(paths.vscodeMcp)) {
+  if (!existsSync(paths.workspaceMcp)) {
     return {};
   }
 
   let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(paths.vscodeMcp, "utf8"));
+    parsed = JSON.parse(readFileSync(paths.workspaceMcp, "utf8"));
   } catch {
-    throw new Error(`Cannot parse ${paths.vscodeMcp} as JSON; fix it manually, then re-run.`);
+    throw new Error(`Cannot parse ${paths.workspaceMcp} as JSON; fix it manually, then re-run.`);
   }
   if (!isRecord(parsed)) {
-    throw new Error(`${paths.vscodeMcp} must be a JSON object; fix it manually, then re-run.`);
+    throw new Error(`${paths.workspaceMcp} must be a JSON object; fix it manually, then re-run.`);
   }
 
   return parsed;
@@ -42,27 +42,27 @@ const main = async (): Promise<void> => {
   }
 
   const config = loadMcpConfig();
-  const existingServers = config.servers;
+  const existingServers = config.mcpServers;
   if (existingServers !== undefined && !isRecord(existingServers)) {
     throw new Error(
-      `${paths.vscodeMcp} has an invalid "servers" entry; fix it manually, then re-run.`,
+      `${paths.workspaceMcp} has an invalid "mcpServers" entry; fix it manually, then re-run.`,
     );
   }
 
-  config.servers = {
+  config.mcpServers = {
     ...existingServers,
-    penpot: { type: "http", url: url.toString() },
+    penpot: { type: "http", url: url.toString(), tools: ["*"] },
   };
 
-  mkdirSync(dirname(paths.vscodeMcp), { recursive: true });
+  mkdirSync(dirname(paths.workspaceMcp), { recursive: true });
   // The URL embeds an MCP key; keep the file readable only by the owner.
-  await Bun.write(paths.vscodeMcp, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
-  chmodSync(paths.vscodeMcp, 0o600);
+  await Bun.write(paths.workspaceMcp, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
+  chmodSync(paths.workspaceMcp, 0o600);
 
-  console.log(`Wrote ${paths.vscodeMcp}`);
-  console.log("Reload the VS Code window (Developer: Reload Window), then verify with");
-  console.log("`MCP: List Servers` or by asking Copilot Chat to use the penpot tools.");
-  console.log("The file contains your MCP key but is git-ignored (.vscode/).");
+  console.log(`Wrote ${paths.workspaceMcp}`);
+  console.log("Start a session with Copilot harness, then verify with");
+  console.log("`MCP: List Servers` or by asking Copilot to use the penpot tools.");
+  console.log("The file contains your MCP key but is git-ignored (.mcp.json).");
 };
 
 runMain(main, "penpot");
