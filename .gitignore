@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # vscode setting folder
 .vscode/
+
+# local MCP config
+.mcp.json
