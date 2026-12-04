@@ -12,9 +12,9 @@ bun run penpot
 # 2. Sign in at http://localhost:9001 with creative@gophercon.jp / password.
 
 # 3. Then enable MCP: Account -> Integrations -> MCP Server (generate a key).
-bun run penpot:mcp   # paste the URL it shows -> .vscode/mcp.json
+bun run penpot:mcp   # paste the URL it shows -> .mcp.json
 
-# 4. Reload VS Code, focus the design file in Penpot, and ask Copilot Chat.
+# 4. Select Copilot as the Session Target, start a new session, focus the design file in Penpot, and ask Copilot Chat.
 
 # 5. When done, save the design to git.
 bun run penpot:export
@@ -29,7 +29,7 @@ Run these from the repo root. `export` / `import` take an optional file name (de
 | `bun run penpot`        | Starts the stack, restores missing files from `snapshot/` + `lib/`, uploads fonts.            |
 | `bun run penpot:export` | Exports the design to `snapshot/<file>.penpot`.                                               |
 | `bun run penpot:import` | Force-restores `snapshot/<file>.penpot` or `lib/<file>.penpot` (asks for confirmation first). |
-| `bun run penpot:mcp`    | Writes the MCP URL into `.vscode/mcp.json`.                                                   |
+| `bun run penpot:mcp`    | Writes the MCP URL into `.mcp.json`.                                                          |
 | `bun run penpot:down`   | Stops the stack; volumes and snapshots are kept.                                              |
 | `bun run penpot:reset`  | Wipes all Penpot data (docker volumes, DB wiped); snapshots are kept.                         |
 

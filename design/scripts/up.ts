@@ -86,11 +86,8 @@ const main = async (): Promise<void> => {
   console.log(`  1. Open ${cfg.url} and sign in with the account above.`);
   console.log("  2. Open the design file (project: gophercon.jp).");
   console.log("  3. Enable MCP: Account -> Integrations -> MCP Server (generate a key if asked).");
-  console.log(
-    "  4. Run `bun run penpot:mcp` and paste the URL it shows (writes .vscode/mcp.json).",
-  );
-  console.log("  5. Reload the VS Code window, keep the design file focused in Penpot, and ask");
-  console.log("     Copilot Chat to create the design.");
+  console.log("  4. Run `bun run penpot:mcp` and paste the URL it shows (writes .mcp.json).");
+  console.log("  5. Start a session with Copilot harness and ask Copilot to create the design.");
   console.log("");
   console.log("MCP always acts on the page focused in the active Penpot tab.");
 };
