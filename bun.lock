@@ -19,7 +19,7 @@
         "@astrojs/compiler-rs": "0.5.3",
         "@astrojs/ts-content-mapper": "0.2.0",
         "@storybook-astro/framework": "1.19.1",
-        "@storybook/builder-vite": "11.0.0",
+        "@storybook/builder-vite": "11.0.1",
         "@stylistic/stylelint-config": "6.1.0",
         "@types/bun": "1.4.5",
         "@types/html-escaper": "3.0.4",
@@ -635,7 +635,7 @@
 
     "@storybook-astro/renderer": ["@storybook-astro/renderer@1.19.1", "", { "peerDependencies": { "@storybook/react": "^10.0.0 || ^11.0.0-beta.0", "astro": "^5.5.3 || ^6.0.0 || ^7.0.0", "storybook": "^10.0.0 || ^11.0.0-beta.0" }, "optionalPeers": ["@storybook/react"] }, "sha512-HjSCABMxvbCd7373SArvBP+12HXJe5EK7tTaiZoJIVOKyB5RFEmtJHy0M/zAXAQBPVzrnicZCK9ZNtLcWL5QtA=="],
 
-    "@storybook/builder-vite": ["@storybook/builder-vite@11.0.0", "", { "peerDependencies": { "storybook": "^11.0.0", "vite": "^6.3.0 || ^7.0.0 || ^8.0.0" } }, "sha512-sXfI9g6/ChXRLhvrkjJMiDcouXSXSp03DgrEhfJNWH/6BTQXVVue+imRutrPBeqR0WrOH0zugnws+WKJ0lDFXw=="],
+    "@storybook/builder-vite": ["@storybook/builder-vite@11.0.1", "", { "peerDependencies": { "storybook": "^11.0.1", "vite": "^6.3.0 || ^7.0.0 || ^8.0.0" } }, "sha512-7aXqw/QTkgUmGpdWdjSXRsxkXXxWu3ZseVFojGrDJTVfQZX7aeJOA89vMEfHJRPNpIZb4WkUvE2D9XB33mO0nw=="],
 
     "@storybook/global": ["@storybook/global@5.0.0", "", {}, "sha512-FcOqPAXACP0I3oJ/ws6/rrPT9WGhu915Cg8D02a9YxLo0DE9zI+a9A5gRGvmQ09fiWPukqI8ZAEoQEdWUKMQdQ=="],
 
