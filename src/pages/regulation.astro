@@ -28,15 +28,24 @@ import { Content } from "../contents/regulation-ja.md";
     overflow-wrap: anywhere;
   }
 
+  article {
+    display: flex;
+    flex-direction: column;
+  }
+
   article :global(h1) {
-    margin-bottom: var(--_spacing-40);
+    margin: 0 0 var(--_spacing-32);
     font-size: clamp(24px, 4vw, 36px);
   }
 
   article :global(h2) {
     margin-top: var(--_spacing-32);
-    margin-bottom: var(--_spacing-16);
+    margin-bottom: var(--_spacing-8);
     font-size: var(--_font-size-h3);
+  }
+
+  article :global(h1 + h2) {
+    margin-top: 0;
   }
 
   article :global(h2)::after {
@@ -44,7 +53,15 @@ import { Content } from "../contents/regulation-ja.md";
   }
 
   article :global(p) {
-    margin: 0 0 var(--_spacing-16);
+    margin: 0;
+  }
+
+  article :global(p + p) {
+    margin-top: var(--_spacing-12);
+  }
+
+  article :global(li p) {
+    margin-top: var(--_spacing-8);
   }
 
   article :global(ol) {
