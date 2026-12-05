@@ -1,0 +1,63 @@
+---
+import PageBanner from "../components/2027/_common/page-banner/index.astro";
+import Layout from "../components/2027/_layouts/Layout.astro";
+import { Content } from "../contents/regulation-ja.md";
+---
+
+<Layout
+  locale="ja"
+  singleLanguage
+  title="任意団体 GopherCon Japan 運営委員会 会則"
+  description="GopherCon Japan 運営委員会の会則。"
+>
+  <PageBanner titleJa="会則" titleEn="Regulations" />
+  <div class="regulation">
+    <nav aria-label="サイトナビゲーション">
+      <a href="/">GopherCon Japan</a>
+    </nav>
+    <article>
+      <Content />
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .regulation {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--_spacing-40) var(--_spacing-24) var(--_spacing-64);
+    overflow-wrap: anywhere;
+  }
+
+  nav {
+    margin-bottom: var(--_spacing-40);
+  }
+
+  nav a {
+    color: var(--_color-dark);
+  }
+
+  article :global(h1) {
+    margin-bottom: var(--_spacing-40);
+    font-size: clamp(24px, 4vw, 36px);
+  }
+
+  article :global(h2) {
+    margin-top: var(--_spacing-32);
+    margin-bottom: var(--_spacing-16);
+    font-size: var(--_font-size-h3);
+  }
+
+  article :global(p) {
+    margin: 0 0 var(--_spacing-16);
+  }
+
+  article :global(ol) {
+    padding-left: var(--_spacing-24);
+    margin: 0;
+  }
+
+  article :global(li + li) {
+    margin-top: var(--_spacing-8);
+  }
+</style>

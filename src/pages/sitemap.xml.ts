@@ -24,7 +24,13 @@ export const GET: APIRoute = async ({ site }) => {
   // The `siteUrl` needs to be without trailing slash
   const sitemap = generateSitemap(pathList, { siteUrl: site.href.replace(/\/+$/, "") });
 
-  return new Response(sitemap, {
+  const regulationUrl = new URL("/regulation", site).href;
+  const withRegulation = sitemap.replace(
+    "</urlset>",
+    `<url><loc>${regulationUrl}</loc></url></urlset>`,
+  );
+
+  return new Response(withRegulation, {
     headers: { "Content-Type": "application/xml" },
   });
 };

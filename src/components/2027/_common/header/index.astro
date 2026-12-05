@@ -9,8 +9,9 @@ import LocaleSwitcher from "./content/LocaleSwitcher.astro";
 
 interface Props {
   locale: LocalesValues;
+  singleLanguage?: boolean;
 }
-const { locale } = Astro.props;
+const { locale, singleLanguage = false } = Astro.props;
 
 const { navLabel, menuLabel } = getIntlayer("2027-header", locale);
 
@@ -51,7 +52,7 @@ const HEADER_COMPACT_MIN_PX = 440; // shrink start
     </nav>
   </div>
   <div class="header__right">
-    <LocaleSwitcher locale={locale} />
+    {!singleLanguage && <LocaleSwitcher locale={locale} />}
     <span class="header__hamburger">
       <Hamburger label={menuLabel} links={links} />
     </span>
