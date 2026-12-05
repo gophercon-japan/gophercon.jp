@@ -12,7 +12,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 
-const { backToTop, copyright, credit, logoAlt } = getIntlayer("2027-footer", locale);
+const { backToTop, copyright, credit, logoAlt, regulation } = getIntlayer("2027-footer", locale);
 
 const FOOTER_BREAK_PX = 820;
 const FOOTER_COMPACT_MIN_PX = 440;
@@ -30,6 +30,9 @@ const FOOTER_COMPACT_MIN_PX = 440;
           <br />
           <Breakable value={credit} space={locale !== "ja"} />
         </p>
+        <a href="/regulation" lang={locale === "ja" ? "ja" : "en"} class="footer__regulation">
+          {regulation}
+        </a>
       </div>
       <div class="footer__top">
         <NavLink href="#top">{backToTop}</NavLink>
@@ -73,6 +76,11 @@ const FOOTER_COMPACT_MIN_PX = 440;
     display: flex;
     place-self: start end;
     margin-top: var(--_spacing-8);
+  }
+
+  .footer__regulation {
+    font-size: var(--_font-size-small);
+    color: var(--_color-dark);
   }
 
   .footer__body {

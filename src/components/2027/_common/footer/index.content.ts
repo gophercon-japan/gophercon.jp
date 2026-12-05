@@ -7,6 +7,7 @@ export const key = "2027-footer" as const;
 const content = {
   key,
   content: {
+    regulation: t({ en: "Regulations (Japanese)", ja: "会則" }),
     backToTop: t({
       en: "↑Back to Top",
       ja: "↑上へ戻る",

@@ -4,13 +4,14 @@ import type { Breakable as BreakableValue } from "../../../_common/breakable/typ
 import ContentBox from "../../../_common/content-box/index.astro";
 
 interface Props {
+  fit?: boolean;
   titleJa: BreakableValue;
   titleEn: BreakableValue;
 }
-const { titleJa, titleEn } = Astro.props;
+const { titleJa, titleEn, fit = false } = Astro.props;
 ---
 
-<div class="page-banner">
+<div class:list={["page-banner", { "page-banner--fit": fit }]}>
   <ContentBox>
     <div class="page-banner__static">
       <p class="page-banner__title-ja">
@@ -68,7 +69,7 @@ const { titleJa, titleEn } = Astro.props;
   };
 
   const init = (): void => {
-    const banners = document.querySelectorAll<HTMLElement>(".page-banner");
+    const banners = document.querySelectorAll<HTMLElement>(".page-banner:not(.page-banner--fit)");
     for (const banner of banners) {
       update(banner);
 
@@ -86,7 +87,10 @@ const { titleJa, titleEn } = Astro.props;
 
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
-      for (const banner of document.querySelectorAll<HTMLElement>(".page-banner")) update(banner);
+      for (const banner of document.querySelectorAll<HTMLElement>(
+        ".page-banner:not(.page-banner--fit)",
+      ))
+        update(banner);
     });
   }
 </script>
@@ -176,5 +180,9 @@ const { titleJa, titleEn } = Astro.props;
   .page-banner__title-en {
     font-size: var(--_font-size-banner);
     line-height: var(--_line-height-1);
+  }
+
+  .page-banner--fit .page-banner__title-en {
+    font-size: clamp(28px, 8vw, var(--_font-size-banner));
   }
 </style>
