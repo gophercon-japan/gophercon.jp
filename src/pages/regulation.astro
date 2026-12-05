@@ -10,11 +10,8 @@ import { Content } from "../contents/regulation-ja.md";
   title="任意団体 GopherCon Japan 運営委員会 会則"
   description="GopherCon Japan 運営委員会の会則。"
 >
-  <PageBanner titleJa="会則" titleEn="Regulations" />
+  <PageBanner titleJa="会則" titleEn="Regulations" fit />
   <div class="regulation">
-    <nav aria-label="サイトナビゲーション">
-      <a href="/">GopherCon Japan</a>
-    </nav>
     <article>
       <Content />
     </article>
@@ -22,19 +19,13 @@ import { Content } from "../contents/regulation-ja.md";
 </Layout>
 
 <style>
+  @import url("../components/2027/_styles/token.css");
+
   .regulation {
     max-width: 800px;
     margin: 0 auto;
     padding: var(--_spacing-40) var(--_spacing-24) var(--_spacing-64);
     overflow-wrap: anywhere;
-  }
-
-  nav {
-    margin-bottom: var(--_spacing-40);
-  }
-
-  nav a {
-    color: var(--_color-dark);
   }
 
   article :global(h1) {
@@ -46,6 +37,10 @@ import { Content } from "../contents/regulation-ja.md";
     margin-top: var(--_spacing-32);
     margin-bottom: var(--_spacing-16);
     font-size: var(--_font-size-h3);
+  }
+
+  article :global(h2)::after {
+    content: none;
   }
 
   article :global(p) {
